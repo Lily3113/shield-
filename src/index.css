@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CyberShield Academy - Advanced Gaming UI Design System */
+
+@layer base {
+  :root {
+    /* Custom Color Palette */
+    --background: 174 60% 95%;   /* #e5f9f8 - Light mint background */
+    --foreground: 190 17% 15%;   /* #1f2b2d - Dark text */
+
+    --card: 0 0% 100%;           /* Pure white cards */
+    --card-foreground: 190 17% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 190 17% 15%;
+
+    --primary: 186 82% 41%;      /* #12b2c1 - Main teal */
+    --primary-foreground: 174 60% 95%;
+
+    --secondary: 188 55% 31%;    /* #23717b - Dark blue-green */
+    --secondary-foreground: 174 60% 95%;
+
+    --muted: 174 30% 92%;
+    --muted-foreground: 188 35% 45%;
+
+    --accent: 189 85% 34%;       /* #0d8a9e - Darker teal */
+    --accent-foreground: 174 60% 95%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 186 30% 85%;
+    --input: 174 40% 97%;
+    --ring: 186 82% 41%;
+
+    /* Extended Color System */
+    --success: 142 76% 36%;      /* Success green */
+    --warning: 38 92% 50%;       /* Warning orange */
+    --info: 186 82% 41%;         /* Info using primary */
+    --danger: 0 84% 60%;         /* Error red */
+    --surface: 174 40% 97%;      /* Light surface */
+    --surface-dark: 188 55% 31%; /* Dark surface */
+    
+    /* Status Colors */
+    --status-safe: 142 76% 36%;
+    --status-warning: 38 92% 50%;
+    --status-danger: 0 84% 60%;
+    --status-info: 186 82% 41%;
+    --status-neutral: 188 35% 45%;
+    
+    /* Beautiful Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(186 82% 41%), hsl(189 85% 34%));
+    --gradient-hero: linear-gradient(135deg, hsl(186 82% 41%), hsl(188 55% 31%));
+    --gradient-success: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 69% 58%));
+    --gradient-warning: linear-gradient(135deg, hsl(38 92% 50%), hsl(45 74% 49%));
+    --gradient-surface: linear-gradient(135deg, hsl(174 60% 95%), hsl(174 40% 97%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(174 30% 98%));
+    
+    /* Elegant Shadows & Effects */
+    --shadow-sm: 0 1px 3px 0 hsl(188 55% 31% / 0.1);
+    --shadow-md: 0 4px 6px -1px hsl(188 55% 31% / 0.1), 0 2px 4px -1px hsl(188 55% 31% / 0.06);
+    --shadow-lg: 0 10px 25px -3px hsl(188 55% 31% / 0.1), 0 4px 6px -2px hsl(188 55% 31% / 0.05);
+    --shadow-xl: 0 20px 25px -5px hsl(188 55% 31% / 0.1), 0 10px 10px -5px hsl(188 55% 31% / 0.04);
+    --shadow-glow: 0 0 20px hsl(186 82% 41% / 0.3);
+    --shadow-card: 0 4px 12px hsl(188 55% 31% / 0.08);
+    
+    /* Gaming UI Effects */
+    --border-glow: 0 0 10px hsl(180 100% 50% / 0.5);
+    --text-glow: 0 0 10px currentColor;
+    --pulse-glow: 0 0 20px currentColor;
+    
+    /* Transitions */
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* CyberShield uses dark theme by default, light mode disabled */
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', 'system-ui', -apple-system, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    background: 
+      radial-gradient(circle at 20% 20%, hsl(186 82% 41% / 0.08) 0%, transparent 60%),
+      radial-gradient(circle at 80% 80%, hsl(189 85% 34% / 0.06) 0%, transparent 60%),
+      radial-gradient(circle at 40% 60%, hsl(188 55% 31% / 0.04) 0%, transparent 50%),
+      var(--gradient-surface);
+    background-attachment: fixed;
+    background-size: 800px 800px, 600px 600px, 400px 400px, 100% 100%;
+    overflow-x: hidden;
+  }
+
+  /* Modern UI Utilities */
+  .glass-card {
+    background: hsl(0 0% 100% / 0.8);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid hsl(186 82% 41% / 0.2);
+    box-shadow: var(--shadow-card);
+  }
+  
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .hero-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .surface-card {
+    background: var(--gradient-card);
+    border: 1px solid hsl(186 30% 85%);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .interactive-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .interactive-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .floating-element {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .achievement-glow {
+    animation: achievement-pulse 2s ease-in-out infinite;
+  }
+
+  .level-up-effect {
+    animation: level-up 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  /* Particle Effects */
+  .particles::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(1px 1px at 20% 30%, hsl(180 100% 50%), transparent),
+      radial-gradient(1px 1px at 40% 70%, hsl(280 100% 60%), transparent),
+      radial-gradient(1px 1px at 90% 40%, hsl(320 100% 60%), transparent);
+    background-size: 50px 50px;
+    animation: float 20s linear infinite;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+}
